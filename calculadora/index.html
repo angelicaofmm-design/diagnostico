@@ -251,7 +251,7 @@ details summary { cursor: pointer; padding: 6px 0; }
 <header class="topo faixa">
   <div class="miolo">
     <div>
-      <div class="marca">Empresário Blindado <span class="suporte">· Suporte: <a href="tel:+5534998080106">(34) 99808-0106</a></span></div>
+      <div class="marca">Empresário Blindado® <span class="suporte">· Suporte: <a href="tel:+5534998080106">(34) 99808-0106</a></span></div>
       <h1>Gerador de Escalas de Trabalho</h1>
       <div class="sub-titulo">Importe a equipe, escolha a escala de cada um e receba a escala do mês conferida pela CLT</div>
     </div>
@@ -638,7 +638,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 </script>
 <script>/* nucleo.js */
 /*
- * NÚCLEO — utilidades comuns da Calculadora de Escalas Empresário Blindado
+ * NÚCLEO — utilidades comuns da Calculadora de Escalas Empresário Blindado®
  * Tempo sempre em MINUTOS inteiros desde 00:00 do dia. Um período que atravessa a
  * meia-noite tem fim > 1440 (ex.: 22:00–06:00 = {ini: 1320, fim: 1800}).
  * Dias da semana: 0 = segunda … 6 = domingo. Datas no formato AAAA-MM-DD.
@@ -906,7 +906,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 </script>
 <script>/* regras.js */
 /*
- * BASE DE REGRAS — Calculadora de Escalas Empresário Blindado
+ * BASE DE REGRAS — Calculadora de Escalas Empresário Blindado®
  * ------------------------------------------------------------------
  * Separada do cálculo (motor.js) e da tela (app.js). Para atualizar a legislação,
  * edite apenas este arquivo e rode os testes.
@@ -3280,7 +3280,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var titulo = "Escala de " + E.MESES[S.mes - 1] + " de " + S.ano + (em.nome ? " — " + h(em.nome) : "");
     if (!individual) {
       var porSetor = {}; r.pessoas.forEach(function (p) { (porSetor[p.setor] = porSetor[p.setor] || []).push(p); });
-      out = '<div class="imp"><h1>' + titulo + '</h1><p class="imp-sub">' + h(r.fase.nome) + " · Gerada em " + E.fmtData(hojeISO()) + " · Calculadora de Escalas Empresário Blindado</p>" +
+      out = '<div class="imp"><h1>' + titulo + '</h1><p class="imp-sub">' + h(r.fase.nome) + " · Gerada em " + E.fmtData(hojeISO()) + " · Calculadora de Escalas Empresário Blindado®</p>" +
         Object.keys(porSetor).sort().map(function (s) {
           return "<h2>" + h(s) + '</h2><table class="esc"><thead><tr><th>Funcionário</th>' + dm.map(function (d) { return "<th>" + d.iso.slice(8) + "<br>" + E.SIGLA_DIA[d.dow] + (d.feriado ? "*" : "") + "</th>"; }).join("") + "<th>Horas</th></tr></thead><tbody>" +
             porSetor[s].map(function (p) { return "<tr><td><b>" + h(p.f.nome) + "</b><br><small>" + h(p.esc.curto) + "</small></td>" + dm.map(function (d) { var c = p.cel[d.iso], hr = p.diaHor[d.iso]; return '<td class="p-' + c.c + '">' + (E.trabalha(c.c) ? (c.c === "FE" ? "FE<br>" : "") + "<small>" + E.hm(hr.ini) + "<br>" + E.hm(hr.fim) + "</small>" : c.c) + "</td>"; }).join("") + "<td>" + E.horas(p.tot.min) + "</td></tr>"; }).join("") +
@@ -3372,7 +3372,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 </script>
 <script>/* aceite.js */
 /*
- * TERMO DE USO NA ABERTURA — Calculadora de Escalas Empresário Blindado
+ * TERMO DE USO NA ABERTURA — Calculadora de Escalas Empresário Blindado®
  * Mostra o termo no primeiro acesso de cada navegador e registra o aceite localmente
  * (data, hora e versão do termo). Também avisa quando a base de regras está antiga.
  * Independente de app.js: se este arquivo falhar, a calculadora continua funcionando.
@@ -3408,7 +3408,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var rev = fmt(B.dataRevisao), ver = B.versao || "";
     return '' +
       '<h3>1. O que é esta ferramenta</h3>' +
-      '<p>A Calculadora de Escalas Empresário Blindado é um simulador de apoio à decisão. Ela organiza as informações que a própria empresa cadastra e calcula alternativas de escala, cobertura e custo segundo uma base de regras trabalhistas revisada em ' + rev + (ver ? ' (versão ' + ver + ')' : '') + '. Os resultados são estimativas e não constituem parecer jurídico, consultoria individualizada nem garantia de conformidade legal.</p>' +
+      '<p>A Calculadora de Escalas Empresário Blindado® é um simulador de apoio à decisão. Ela organiza as informações que a própria empresa cadastra e calcula alternativas de escala, cobertura e custo segundo uma base de regras trabalhistas revisada em ' + rev + (ver ? ' (versão ' + ver + ')' : '') + '. Os resultados são estimativas e não constituem parecer jurídico, consultoria individualizada nem garantia de conformidade legal.</p>' +
       '<h3>2. Responsabilidade pelo uso</h3>' +
       '<p>A empresa usuária é responsável pela exatidão das informações inseridas e pela decisão de implantar qualquer escala. Antes da implantação, a escala deve ser validada por profissional habilitado, em especial quanto ao enquadramento sindical, à convenção ou ao acordo coletivo aplicável, às regras próprias da categoria e às condições individuais dos empregados. A ferramenta não verifica situações que não lhe foram informadas.</p>' +
       '<h3>3. Atualização das regras</h3>' +
@@ -3416,7 +3416,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       '<h3>4. Dados e privacidade</h3>' +
       '<p>Todo o cálculo acontece neste navegador. Os dados de empresa e de empregados não são enviados ao escritório, à titular da marca nem a terceiros; ficam gravados apenas neste computador até que sejam apagados pelo botão próprio. A empresa usuária permanece controladora desses dados, nos termos da Lei nº 13.709/2018 (LGPD), e deve cadastrar somente o necessário e proteger o acesso ao equipamento.</p>' +
       '<h3>5. Licença e propriedade intelectual</h3>' +
-      '<p>O uso é concedido por licença pessoal, não exclusiva e intransferível, restrita à empresa a quem a ferramenta foi entregue. É vedado copiar para terceiros, revender, publicar, modificar, remover a marca ou as advertências, ou fazer engenharia reversa do programa, protegido pela Lei nº 9.609/1998 e pela Lei nº 9.610/1998. A marca Empresário Blindado é protegida pela Lei nº 9.279/1996.</p>' +
+      '<p>O uso é concedido por licença pessoal, não exclusiva e intransferível, restrita à empresa a quem a ferramenta foi entregue. É vedado copiar para terceiros, revender, publicar, modificar, remover a marca ou as advertências, ou fazer engenharia reversa do programa, protegido pela Lei nº 9.609/1998 e pela Lei nº 9.610/1998. A marca Empresário Blindado® é protegida pela Lei nº 9.279/1996.</p>' +
       '<h3>6. Limitação de responsabilidade</h3>' +
       '<p>A titular da ferramenta não responde por decisões tomadas exclusivamente com base nas simulações, por informações incorretas ou incompletas inseridas pela usuária, nem pelo uso em desacordo com este termo. As condições completas constam do Termo de Uso entregue com a ferramenta, que prevalece sobre este resumo.</p>';
   }
@@ -3432,7 +3432,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var fundo = document.createElement("div");
     fundo.id = "termoFundo"; fundo.className = "termo-fundo";
     fundo.setAttribute("role", "dialog"); fundo.setAttribute("aria-modal", "true"); fundo.setAttribute("aria-labelledby", "termoTitulo");
-    fundo.innerHTML = '<div class="termo-caixa"><h2 id="termoTitulo">Termo de Uso</h2><p class="termo-sub">Calculadora de Escalas Empresário Blindado · Termo versão ' + VERSAO_TERMO + '</p>' + alerta + '<div class="termo-texto">' + textoTermo() + '</div>' + rodape + '</div>';
+    fundo.innerHTML = '<div class="termo-caixa"><h2 id="termoTitulo">Termo de Uso</h2><p class="termo-sub">Calculadora de Escalas Empresário Blindado® · Termo versão ' + VERSAO_TERMO + '</p>' + alerta + '<div class="termo-texto">' + textoTermo() + '</div>' + rodape + '</div>';
     document.body.appendChild(fundo);
     document.body.style.overflow = "hidden";
     function fechar() { fundo.remove(); document.body.style.overflow = ""; }
@@ -3447,7 +3447,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var rod = document.querySelector("footer.rodape .miolo");
     if (rod) {
       var p = document.createElement("div"); p.style.marginTop = "6px";
-      p.innerHTML = '<button type="button" class="termo-link" id="termoVer">Termo de Uso</button> · © Empresário Blindado. Uso licenciado; reprodução e redistribuição vedadas.';
+      p.innerHTML = '<button type="button" class="termo-link" id="termoVer">Termo de Uso</button> · © Empresário Blindado®. Uso licenciado; reprodução e redistribuição vedadas.';
       rod.appendChild(p);
       document.getElementById("termoVer").onclick = function () { abrir(true); };
     }
