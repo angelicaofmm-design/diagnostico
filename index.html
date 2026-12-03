@@ -122,7 +122,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(250,
 <body>
 <div class="net"></div><div class="shade"></div><div class="glow"></div><div class="top"></div>
 <div class="wrap">
-  <div class="mark rv"><div class="b">BLINDAGEM</div><div class="b">TRABALHISTA<sup>®</sup></div></div>
+  <div class="mark rv"><div class="b">BLINDAGEM</div><div class="b">TRABALHISTA</div></div>
 
   <!-- ETAPA 1: captura -->
   <section id="s-cadastro">
@@ -150,7 +150,8 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(250,
       <label for="acao">A empresa teve ação trabalhista nos últimos 2 anos?</label>
       <select id="acao" required><option value="">Selecione</option><option>Não</option><option>Sim, uma</option><option>Sim, mais de uma</option><option>Prefiro não dizer</option></select>
 
-      <label class="consent"><input type="checkbox" id="lgpd"><span id="lgpd-txt">Autorizo Angélica Ferreira Advocacia a usar meus dados para enviar o resultado deste diagnóstico e conteúdos sobre direito do trabalho para empresas, por e-mail e WhatsApp. Posso pedir a exclusão a qualquer momento. Meus dados não serão vendidos nem compartilhados (Lei 13.709/2018, LGPD).</span></label>
+      <label class="consent"><input type="checkbox" id="lgpd"><span id="lgpd-txt">Autorizo Angélica Ferreira, advogada (OAB/MG 89.503), a usar meus dados para me enviar o resultado deste diagnóstico por e-mail e WhatsApp. Meus dados não serão vendidos nem compartilhados e posso pedir a exclusão a qualquer momento (Lei 13.709/2018, LGPD).</span></label>
+      <label class="consent"><input type="checkbox" id="lgpd2"><span id="lgpd2-txt">Quero receber também conteúdos sobre direito do trabalho para empresas, por e-mail e WhatsApp (opcional). Posso cancelar quando quiser.</span></label>
       <div class="err" id="err1"></div>
       <button class="btn" id="go" type="submit">Começar meu diagnóstico</button>
     </form>
@@ -208,7 +209,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(250,
 
     <p class="legal">Diagnóstico informativo e de caráter geral, feito a partir das suas respostas. Não substitui a análise de um caso específico, que depende dos documentos da empresa. <b style="color:#ccc">Angélica Ferreira</b> · OAB/MG 89.503</p>
   </section>
-  <div class="foot"><span>@angelicaoferreira</span><span>Blindagem Trabalhista®</span></div>
+  <div class="foot"><span>@angelicaoferreira</span><span>Blindagem Trabalhista</span></div>
 </div>
 
 <script>
@@ -279,7 +280,8 @@ $('f').addEventListener('submit', function(e){
   var d = {
     nome: $('nome').value.trim(), whatsapp: $('whatsapp').value, email: $('email').value.trim(),
     empresa: $('empresa').value.trim(), empregados: $('empregados').value, cargo: $('cargo').value,
-    acao: $('acao').value, consentimento: $('lgpd').checked, textoConsentimento: $('lgpd-txt').textContent
+    acao: $('acao').value, consentimento: $('lgpd').checked, consentimentoConteudos: $('lgpd2').checked,
+    textoConsentimento: $('lgpd-txt').textContent + ' | Conteúdos: ' + ($('lgpd2').checked ? 'SIM' : 'NÃO') + ' - ' + $('lgpd2-txt').textContent
   };
   var w = d.whatsapp.replace(/\D/g,'');
   var msg = '';
@@ -287,7 +289,7 @@ $('f').addEventListener('submit', function(e){
   else if (w.length < 10 || w.length > 11) msg = 'Informe o WhatsApp com DDD.';
   else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) msg = 'Informe um e-mail válido.';
   else if (!d.empresa || !d.empregados || !d.cargo || !d.acao) msg = 'Preencha todos os campos.';
-  else if (!d.consentimento) msg = 'Para continuar, marque a autorização de uso dos dados.';
+  else if (!d.consentimento) msg = 'Para receber o resultado, marque a primeira autorização.';
   $('err1').textContent = msg;
   if (msg) return;
   d.whatsapp = '55' + w;
